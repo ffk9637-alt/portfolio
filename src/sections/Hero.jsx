@@ -119,7 +119,7 @@ function SpotlightPortrait({ scrollYProgress }) {
         style={{ transformStyle: 'preserve-3d' }}
       >
         <img
-          src="/guru-portrait.png"
+        src={`${import.meta.env.BASE_URL}guru-portrait.png`}
           alt="Guru Nishanth — Video Editor & Animator"
           className="relative z-10 w-[86%] sm:w-[82%] max-h-[520px] object-contain object-bottom drop-shadow-[0_20px_45px_rgba(220,38,38,0.35)]"
         />
