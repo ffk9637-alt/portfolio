@@ -20,10 +20,70 @@ const itemVariants = {
   },
 }
 
+// Angle-cut glass panels + moving red glow behind the front page
+const PANELS = [
+  { clip: 'polygon(0 0, 46% 0, 33% 48%, 0 60%)', from: { x: -140, y: -60 }, fill: 'linear-gradient(135deg, rgba(255,255,255,0.09), rgba(255,255,255,0.01))' },
+  { clip: 'polygon(0 63%, 33% 52%, 47% 100%, 0 100%)', from: { x: -140, y: 80 }, fill: 'linear-gradient(45deg, rgba(127,29,29,0.28), rgba(255,255,255,0.02))' },
+  { clip: 'polygon(48% 0, 100% 0, 100% 100%, 50% 100%, 36% 50%)', from: { x: 180, y: 0 }, fill: 'linear-gradient(200deg, rgba(220,38,38,0.55), rgba(127,29,29,0.25) 55%, rgba(10,10,12,0.2))' },
+]
+
+const SMOKE = [
+  { left: '52%', top: '5%', size: 420, time: 9 },
+  { left: '70%', top: '35%', size: 480, time: 12 },
+  { left: '45%', top: '55%', size: 360, time: 10 },
+]
+
+function AnglePanels() {
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      {PANELS.map((panel, i) => (
+        <motion.div
+          key={i}
+          className="absolute inset-x-0 bottom-3 top-20"
+          initial={{ opacity: 0, ...panel.from }}
+          animate={{ opacity: 1, x: 0, y: 0 }}
+          transition={{ duration: 1, delay: 0.15 + i * 0.18, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {/* bright edge */}
+          <div className="absolute inset-0" style={{ clipPath: panel.clip, background: 'rgba(255,120,120,0.35)' }} />
+          {/* panel face, slightly inset so the edge shows */}
+          <div className="absolute inset-0" style={{ clipPath: panel.clip, background: '#0b0a0d', transform: 'scale(0.994)' }} />
+          <div className="absolute inset-0" style={{ clipPath: panel.clip, background: panel.fill, transform: 'scale(0.994)' }} />
+        </motion.div>
+      ))}
+
+      {SMOKE.map((smoke, i) => (
+        <motion.div
+          key={i}
+          className="absolute rounded-full"
+          style={{
+            left: smoke.left,
+            top: smoke.top,
+            width: smoke.size,
+            height: smoke.size,
+            background: 'radial-gradient(circle, rgba(255,30,56,0.45), transparent 68%)',
+            filter: 'blur(45px)',
+            mixBlendMode: 'screen',
+          }}
+          animate={{ x: [0, 60, -40, 0], y: [0, -50, 30, 0], scale: [1, 1.25, 0.9, 1] }}
+          transition={{ duration: smoke.time, repeat: Infinity, ease: 'easeInOut' }}
+        />
+      ))}
+
+      {/* light sweep */}
+      <motion.div
+        className="absolute -top-20 h-[140%] w-24 rotate-[22deg]"
+        style={{ background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.09), transparent)' }}
+        animate={{ left: ['-20%', '120%'] }}
+        transition={{ duration: 3.5, repeat: Infinity, repeatDelay: 2.5, ease: 'easeInOut' }}
+      />
+    </div>
+  )
+}
+
 function SpotlightPortrait({ scrollYProgress }) {
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
   const parallaxY = useTransform(scrollYProgress, [0, 1], [0, 65])
-  const ringRotate = useTransform(scrollYProgress, [0, 1], [0, 45])
 
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect()
@@ -54,55 +114,6 @@ function SpotlightPortrait({ scrollYProgress }) {
         }}
       />
 
-      {/* Animated Diagonal Light-Beam Slashes + Rotating 3D Ring */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {/* Slash 1 with traveling laser sheen */}
-        <motion.div
-          initial={{ x: '-40%', opacity: 0 }}
-          animate={{ x: '0%', opacity: 1 }}
-          transition={{ duration: 1, delay: 0.4, ease: 'easeOut' }}
-          className="absolute -left-10 top-1/4 w-[135%] h-[2px] -rotate-[28deg]"
-          style={{
-            background:
-              'linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.65) 45%, rgba(255,30,56,0.95) 75%, transparent 100%)',
-            boxShadow: '0 0 18px rgba(255, 30, 56, 0.85)',
-          }}
-        >
-          <motion.div
-            animate={{ x: ['-100%', '220%'] }}
-            transition={{ duration: 3.4, repeat: Infinity, repeatDelay: 1.8, ease: 'easeInOut' }}
-            className="w-1/3 h-full bg-gradient-to-r from-transparent via-white to-transparent"
-          />
-        </motion.div>
-
-        {/* Slash 2 with opposite traveling sheen */}
-        <motion.div
-          initial={{ x: '40%', opacity: 0 }}
-          animate={{ x: '0%', opacity: 1 }}
-          transition={{ duration: 1, delay: 0.55, ease: 'easeOut' }}
-          className="absolute -left-10 top-[56%] w-[135%] h-[1.5px] -rotate-[28deg]"
-          style={{
-            background:
-              'linear-gradient(90deg, transparent 0%, rgba(255,30,56,0.85) 35%, rgba(255,255,255,0.55) 70%, transparent 100%)',
-            boxShadow: '0 0 14px rgba(220, 38, 38, 0.7)',
-          }}
-        >
-          <motion.div
-            animate={{ x: ['220%', '-100%'] }}
-            transition={{ duration: 4.1, repeat: Infinity, repeatDelay: 1.5, ease: 'easeInOut' }}
-            className="w-1/4 h-full bg-gradient-to-r from-transparent via-red-200 to-transparent"
-          />
-        </motion.div>
-
-        {/* Rotating Halo Ring */}
-        <motion.div
-          style={{ rotate: ringRotate, boxShadow: 'inset 0 0 40px rgba(220, 38, 38, 0.16)' }}
-          animate={{ scale: [1, 1.04, 1] }}
-          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute left-1/4 top-10 w-64 h-64 rounded-full border border-red-500/25"
-        />
-      </div>
-
       {/* 3D Tilted & Gently Floating Portrait */}
       <motion.div
         animate={{
@@ -121,15 +132,8 @@ function SpotlightPortrait({ scrollYProgress }) {
         <img
         src={`${import.meta.env.BASE_URL}guru-portrait.png`}
           alt="Guru Nishanth — Video Editor & Animator"
+          style={{ maskImage: 'linear-gradient(to top, transparent, black 22%)', WebkitMaskImage: 'linear-gradient(to top, transparent, black 22%)' }}
           className="relative z-10 w-[86%] sm:w-[82%] max-h-[520px] object-contain object-bottom drop-shadow-[0_20px_45px_rgba(220,38,38,0.35)]"
-        />
-
-        {/* Smooth Bottom Obsidian Fade */}
-        <div
-          className="absolute inset-x-0 bottom-0 h-24 z-20 pointer-events-none"
-          style={{
-            background: 'linear-gradient(to top, #070709 10%, rgba(7,7,9,0.75) 55%, transparent 100%)',
-          }}
         />
 
         {/* Floating Experience Badge */}
@@ -198,24 +202,7 @@ export default function Hero() {
         }}
       />
 
-      {/* Crimson nebula orbs */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div
-          className="orb"
-          style={{ width: 520, height: 520, left: '-12%', top: '-10%', background: '#991b1b' }}
-        />
-        <div
-          className="orb"
-          style={{
-            width: 560,
-            height: 560,
-            right: '-8%',
-            bottom: '-10%',
-            background: '#dc2626',
-            animationDelay: '3.5s',
-          }}
-        />
-      </div>
+      <AnglePanels />
 
       <div className="container mx-auto px-6 max-w-7xl relative z-10">
         <div className="grid lg:grid-cols-12 gap-10 items-center">
