@@ -1,6 +1,16 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Mail, Instagram, Linkedin, Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react'
+async function sendMessage(data) {
+  const res = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(data),
+  })
+  if (!res.ok) {
+    alert('Message not sent. Please email me directly.')
+    throw new Error('Send failed')
+  }
+}
 import SectionHeading from '../components/SectionHeading'
 import { personalInfo } from '../data/personalInfo'
 
