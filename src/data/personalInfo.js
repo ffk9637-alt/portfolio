@@ -8,7 +8,7 @@ export const personalInfo = {
   firstName: 'Guru Nishanth',
   title: 'Video Editor, Animator & Creative Designer',
   tagline: 'Turning Ideas Into Visual Experiences',
-  email: 'your.email@example.com', // TODO: Replace with your email
+ email: 'yourname@gmail.com',
   instagram: 'https://www.instagram.com/', // TODO: Replace with your Instagram profile URL
   linkedin: 'https://linkedin.com/in/your-profile', // TODO: Replace with your LinkedIn URL
   github: 'https://github.com/your-username',
