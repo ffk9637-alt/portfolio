@@ -249,7 +249,7 @@ function SpotlightPortrait({ scrollYProgress }) {
         >
           <Sparkles size={13} className="text-[#ff1e38]" />
           <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-200">
-            1–2 Yrs Exp
+            1 Yr Exp
           </span>
         </motion.div>
 
