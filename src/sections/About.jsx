@@ -102,7 +102,7 @@ function HangingIdCard() {
             }}
           />
           <img
-            src="/guru-portrait.png"
+            src={`${import.meta.env.BASE_URL}guru-portrait.png`}
             alt="Guru Nishanth"
             className="relative z-10 w-full h-64 object-contain object-bottom"
           />
