@@ -22,10 +22,16 @@ const itemVariants = {
 
 // Angle-cut glass panels + moving red glow behind the front page
 const PANELS = [
-  { clip: 'polygon(0 0, 46% 0, 33% 48%, 0 60%)', from: { x: -140, y: -60 }, fill: 'linear-gradient(135deg, rgba(255,255,255,0.09), rgba(255,255,255,0.01))' },
-  { clip: 'polygon(0 63%, 33% 52%, 47% 100%, 0 100%)', from: { x: -140, y: 80 }, fill: 'linear-gradient(45deg, rgba(127,29,29,0.28), rgba(255,255,255,0.02))' },
-  { clip: 'polygon(48% 0, 100% 0, 100% 100%, 50% 100%, 36% 50%)', from: { x: 180, y: 0 }, fill: 'linear-gradient(200deg, rgba(220,38,38,0.55), rgba(127,29,29,0.25) 55%, rgba(10,10,12,0.2))' },
+  { clip: 'polygon(0% 2%, 17% 2%, 34% 52%, 20% 98%, 0% 98%)', depth: 40, from: { x: -160, y: 0 }, fill: 'linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.02) 60%, rgba(255,60,80,0.12))' },
+  { clip: 'polygon(21% 2%, 64% 2%, 45% 34%, 31% 34%)', depth: 70, from: { x: 0, y: -160 }, fill: 'linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.03))' },
+  { clip: 'polygon(68% 2%, 100% 2%, 100% 98%, 38% 98%, 50% 46%)', depth: 25, from: { x: 200, y: 0 }, fill: 'linear-gradient(200deg, rgba(255,40,60,0.20), rgba(120,0,15,0.06) 55%, rgba(255,255,255,0.08))' },
+  { clip: 'polygon(24% 98%, 36% 62%, 34% 98%)', depth: -70, from: { x: 0, y: 160 }, fill: 'linear-gradient(0deg, rgba(255,60,80,0.35), rgba(255,255,255,0.05))' },
 ]
+
+// moving red smoke texture (drawn in code, no image file needed)
+const SMOKE_TEXTURE = `url("data:image/svg+xml,${encodeURIComponent(
+  "<svg xmlns='http://www.w3.org/2000/svg' width='900' height='900'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.005 0.008' numOctaves='5' seed='11'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 0.04  0 0 0 0 0.1  3.2 0 0 0 -1.35'/></filter><rect width='100%' height='100%' filter='url(#f)'/></svg>"
+)}")`
 
 const SMOKE = [
   { left: '52%', top: '5%', size: 420, time: 9 },
@@ -49,6 +55,7 @@ function AnglePanels() {
   const rawY = useMotionValue(0)
   const mx = useSpring(rawX, { stiffness: 70, damping: 18 })
   const my = useSpring(rawY, { stiffness: 70, damping: 18 })
+  const shine = useTransform(mx, (v) => `${50 - v * 120}% 0%`)
 
   useEffect(() => {
     // -0.5 (left / top) to 0.5 (right / bottom)
@@ -70,23 +77,10 @@ function AnglePanels() {
 
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      {PANELS.map((panel, i) => (
-        <Layer key={i} mx={mx} my={my} depth={[40, 70, -55][i]}>
-        <motion.div
-          className="absolute inset-x-0 bottom-3 top-20"
-          initial={{ opacity: 0, ...panel.from }}
-          animate={{ opacity: 1, x: 0, y: 0 }}
-          transition={{ duration: 1, delay: 0.15 + i * 0.18, ease: [0.22, 1, 0.36, 1] }}
-        >
-          {/* bright edge */}
-          <div className="absolute inset-0" style={{ clipPath: panel.clip, background: 'rgba(255,120,120,0.35)' }} />
-          {/* panel face, slightly inset so the edge shows */}
-          <div className="absolute inset-0" style={{ clipPath: panel.clip, background: '#0b0a0d', transform: 'scale(0.994)' }} />
-          <div className="absolute inset-0" style={{ clipPath: panel.clip, background: panel.fill, transform: 'scale(0.994)' }} />
-        </motion.div>
-        </Layer>
-      ))}
-
+      <div
+        className="absolute rounded-full"
+        style={{ left: '8%', top: '45%', width: 380, height: 380, background: 'radial-gradient(circle, rgba(255,30,56,0.45), transparent 68%)', filter: 'blur(30px)' }}
+      />
       <Layer mx={mx} my={my} depth={-110}>
       {SMOKE.map((smoke, i) => (
         <motion.div
@@ -106,6 +100,75 @@ function AnglePanels() {
         />
       ))}
       </Layer>
+
+      <motion.div
+        className="absolute -right-10 bottom-0 top-0 w-[75%]"
+        style={{
+          backgroundImage: SMOKE_TEXTURE,
+          backgroundSize: '900px 900px',
+          maskImage: 'radial-gradient(ellipse at 62% 52%, black 25%, transparent 70%)',
+          WebkitMaskImage: 'radial-gradient(ellipse at 62% 52%, black 25%, transparent 70%)',
+        }}
+        animate={{ backgroundPosition: ['0px 0px', '0px -900px'] }}
+        transition={{ duration: 22, repeat: Infinity, ease: 'linear' }}
+      />
+      {PANELS.map((panel, i) => (
+        <Layer key={i} mx={mx} my={my} depth={panel.depth}>
+        <motion.div
+          className="absolute inset-x-0 bottom-3 top-20"
+          initial={{ opacity: 0, ...panel.from }}
+          animate={{ opacity: 1, x: 0, y: 0 }}
+          transition={{ duration: 1, delay: 0.15 + i * 0.18, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {/* glass: see-through, frosted, with a soft inner shine */}
+          <div
+            className="absolute inset-0"
+            style={{
+              clipPath: panel.clip,
+              background: panel.fill,
+              backdropFilter: 'blur(14px) saturate(160%)',
+              WebkitBackdropFilter: 'blur(14px) saturate(160%)',
+            }}
+          />
+          {/* reflection that slides when the mouse moves */}
+          <motion.div
+            className="absolute inset-0"
+            style={{
+              clipPath: panel.clip,
+              backgroundImage:
+                'linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.14) 42%, rgba(255,255,255,0.03) 47%, transparent 52%, rgba(255,255,255,0.08) 60%, transparent 66%)',
+              backgroundSize: '220% 100%',
+              backgroundPosition: shine,
+            }}
+          />
+          {/* thin bright glass edge */}
+          <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id={`edge-${i}`} x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#ffffff" stopOpacity="0.85" />
+                <stop offset="0.35" stopColor="#ff8a8a" stopOpacity="0.25" />
+                <stop offset="0.7" stopColor="#ffffff" stopOpacity="0.1" />
+                <stop offset="1" stopColor="#ff5a6a" stopOpacity="0.7" />
+              </linearGradient>
+            </defs>
+            <polygon
+              points={panel.clip.slice(8, -1).replaceAll('%', '')}
+              fill="none"
+              stroke="rgba(255,255,255,0.07)"
+              strokeWidth="22"
+              vectorEffect="non-scaling-stroke"
+            />
+            <polygon
+              points={panel.clip.slice(8, -1).replaceAll('%', '')}
+              fill="none"
+              stroke={`url(#edge-${i})`}
+              strokeWidth="1.8"
+              vectorEffect="non-scaling-stroke"
+            />
+          </svg>
+        </motion.div>
+        </Layer>
+      ))}
 
       {/* light sweep */}
       <motion.div
@@ -131,7 +194,7 @@ function SpotlightPortrait({ scrollYProgress }) {
 
   return (
     <motion.div
-      className="relative w-full max-w-md lg:max-w-lg mx-auto flex items-end justify-center select-none"
+      className="relative w-full max-w-md lg:max-w-xl mx-auto flex items-end justify-center select-none"
       initial={{ opacity: 0, scale: 0.9, y: 28 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
@@ -170,7 +233,7 @@ function SpotlightPortrait({ scrollYProgress }) {
         src={`${import.meta.env.BASE_URL}guru-portrait.png`}
           alt="Guru Nishanth — Video Editor & Animator"
           style={{ maskImage: 'linear-gradient(to top, transparent, black 22%)', WebkitMaskImage: 'linear-gradient(to top, transparent, black 22%)' }}
-          className="relative z-10 w-[86%] sm:w-[82%] max-h-[520px] object-contain object-bottom drop-shadow-[0_20px_45px_rgba(220,38,38,0.35)]"
+          className="relative z-10 w-full max-h-[660px] lg:scale-110 origin-bottom object-contain object-bottom drop-shadow-[0_20px_45px_rgba(220,38,38,0.35)]"
         />
 
         {/* Floating Experience Badge */}
@@ -227,7 +290,7 @@ export default function Hero() {
     <section
       ref={sectionRef}
       id="home"
-      className="relative min-h-screen flex items-center pt-20 pb-12 overflow-hidden"
+      className="relative min-h-screen flex items-stretch pt-20 overflow-hidden"
       style={{ background: 'var(--gradient-hero)' }}
     >
       {/* Subtle dark grid */}
@@ -241,14 +304,14 @@ export default function Hero() {
 
       <AnglePanels />
 
-      <div className="container mx-auto px-6 max-w-7xl relative z-10">
-        <div className="grid lg:grid-cols-12 gap-10 items-center">
+      <div className="container mx-auto px-6 max-w-7xl relative z-10 flex flex-col justify-end">
+        <div className="grid lg:grid-cols-12 gap-10 items-end flex-1">
           {/* Left Column */}
           <motion.div
             variants={containerVariants}
             initial="hidden"
             animate="visible"
-            className="lg:col-span-6 text-center lg:text-left"
+            className="lg:col-span-6 self-center py-10 text-center lg:text-left"
           >
             {/* Status Pill */}
             <motion.div variants={itemVariants}>
@@ -344,7 +407,7 @@ export default function Hero() {
           </motion.div>
 
           {/* Right Column — 3D Spotlight Cutout Portrait */}
-          <div className="lg:col-span-6 flex items-end justify-center">
+          <div className="lg:col-span-6 flex items-end justify-center self-end">
             <SpotlightPortrait scrollYProgress={scrollYProgress} />
           </div>
         </div>
