@@ -1,7 +1,13 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { Mail, Instagram, Linkedin, Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react'
+import SectionHeading from '../components/SectionHeading'
+import { personalInfo } from '../data/personalInfo'
+
+const FORM_ID = 'YOUR_FORM_ID' // <-- paste your Formspree ID here
+
 async function sendMessage(data) {
-  const res = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+  const res = await fetch(`https://formspree.io/f/${FORM_ID}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify(data),
@@ -10,12 +16,6 @@ async function sendMessage(data) {
     alert('Message not sent. Please email me directly.')
     throw new Error('Send failed')
   }
-}
-import SectionHeading from '../components/SectionHeading'
-import { personalInfo } from '../data/personalInfo'
-
-function simulateSend() {
-  return new Promise((resolve) => setTimeout(() => resolve({ ok: true }), 1200))
 }
 
 const contactLinks = [
@@ -86,7 +86,7 @@ export default function Contact() {
     if (status === 'loading') return
     setStatus('loading')
     try {
-      await simulateSend()
+      await sendMessage(form)
       setStatus('success')
       setForm({ name: '', email: '', subject: '', message: '' })
       setTouched({})
@@ -185,7 +185,7 @@ export default function Contact() {
                     </div>
                     <h3 className="font-display text-xl font-bold text-white">Message Sent!</h3>
                     <p className="text-sm text-zinc-400 max-w-sm">
-                      Thanks for reaching out! Connect EmailJS or Formspree in Contact.jsx to receive submissions directly in your inbox.
+                      Thanks for reaching out! I will reply soon.
                     </p>
                     <button
                       type="button"
