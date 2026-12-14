@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion'
 import { ArrowRight, MessageCircle, Instagram, Mail, Sparkles } from 'lucide-react'
 import { personalInfo } from '../data/personalInfo'
 
@@ -33,12 +33,46 @@ const SMOKE = [
   { left: '45%', top: '55%', size: 360, time: 10 },
 ]
 
+// One layer that follows the mouse or finger. Bigger depth = moves more
+function Layer({ mx, my, depth, children }) {
+  const x = useTransform(mx, (v) => v * depth)
+  const y = useTransform(my, (v) => v * depth)
+  return (
+    <motion.div className="absolute inset-0" style={{ x, y }}>
+      {children}
+    </motion.div>
+  )
+}
+
 function AnglePanels() {
+  const rawX = useMotionValue(0)
+  const rawY = useMotionValue(0)
+  const mx = useSpring(rawX, { stiffness: 70, damping: 18 })
+  const my = useSpring(rawY, { stiffness: 70, damping: 18 })
+
+  useEffect(() => {
+    // -0.5 (left / top) to 0.5 (right / bottom)
+    const move = (point) => {
+      rawX.set(point.clientX / window.innerWidth - 0.5)
+      rawY.set(point.clientY / window.innerHeight - 0.5)
+    }
+    const onPointer = (e) => move(e)
+    const onTouch = (e) => move(e.touches[0])
+    window.addEventListener('pointermove', onPointer)
+    window.addEventListener('touchstart', onTouch, { passive: true })
+    window.addEventListener('touchmove', onTouch, { passive: true })
+    return () => {
+      window.removeEventListener('pointermove', onPointer)
+      window.removeEventListener('touchstart', onTouch)
+      window.removeEventListener('touchmove', onTouch)
+    }
+  }, [rawX, rawY])
+
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
       {PANELS.map((panel, i) => (
+        <Layer key={i} mx={mx} my={my} depth={[40, 70, -55][i]}>
         <motion.div
-          key={i}
           className="absolute inset-x-0 bottom-3 top-20"
           initial={{ opacity: 0, ...panel.from }}
           animate={{ opacity: 1, x: 0, y: 0 }}
@@ -50,8 +84,10 @@ function AnglePanels() {
           <div className="absolute inset-0" style={{ clipPath: panel.clip, background: '#0b0a0d', transform: 'scale(0.994)' }} />
           <div className="absolute inset-0" style={{ clipPath: panel.clip, background: panel.fill, transform: 'scale(0.994)' }} />
         </motion.div>
+        </Layer>
       ))}
 
+      <Layer mx={mx} my={my} depth={-110}>
       {SMOKE.map((smoke, i) => (
         <motion.div
           key={i}
@@ -69,6 +105,7 @@ function AnglePanels() {
           transition={{ duration: smoke.time, repeat: Infinity, ease: 'easeInOut' }}
         />
       ))}
+      </Layer>
 
       {/* light sweep */}
       <motion.div
