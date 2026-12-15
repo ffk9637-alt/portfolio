@@ -4,7 +4,7 @@ import { Mail, Instagram, Linkedin, Send, CheckCircle2, AlertCircle, Loader2 } f
 import SectionHeading from '../components/SectionHeading'
 import { personalInfo } from '../data/personalInfo'
 
-const FORM_ID = 'YOUR_FORM_ID' // <-- paste your Formspree ID here
+const FORM_ID = 'xaejjazp' // <-- paste your Formspree ID here
 
 async function sendMessage(data) {
   const res = await fetch(`https://formspree.io/f/${FORM_ID}`, {
