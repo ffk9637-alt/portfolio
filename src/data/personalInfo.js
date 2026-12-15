@@ -8,8 +8,8 @@ export const personalInfo = {
   firstName: 'Guru Nishanth',
   title: 'Video Editor, Animator & Creative Designer',
   tagline: 'Turning Ideas Into Visual Experiences',
- email: 'yourname@gmail.com',
-  instagram: 'https://www.instagram.com/', // TODO: Replace with your Instagram profile URL
+ email: 'gurunishanth40@gmail.com',
+  instagram: https://www.instagram.com/mr_guru_official_jr/?hl=en // TODO: Replace with your Instagram profile URL
   linkedin: 'https://linkedin.com/in/your-profile', // TODO: Replace with your LinkedIn URL
   github: 'https://github.com/your-username',
   youtube: 'https://www.youtube.com/', // TODO: Replace with your YouTube / Showreel URL
