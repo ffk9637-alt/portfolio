@@ -4,11 +4,11 @@ import SkillCard from '../components/SkillCard'
 import { skillsData } from '../data/skills'
 
 const creativeStack = [
-  { name: 'Premiere Pro', icon: '🎬', glow: '#9999ff' },
-  { name: 'After Effects', icon: '✨', glow: '#cf96fd' },
-  { name: 'DaVinci Resolve', icon: '🎞️', glow: '#38bdf8' },
-  { name: 'Photoshop', icon: '🎨', glow: '#31a8ff' },
-  { name: 'Illustrator', icon: '🖌️', glow: '#ff9a00' },
+  { name: 'Premiere Pro', logo: '/logos/premiere-pro.png', icon: '🎬', glow: '#9999ff' },
+  { name: 'After Effects', logo: '/logos/after-effects.png', icon: '✨', glow: '#cf96fd' },
+  { name: 'DaVinci Resolve', logo: '/logos/davinci-resolve.png', icon: '🎞️', glow: '#38bdf8' },
+  { name: 'Photoshop', logo: '/logos/photoshop.png', icon: '🎨', glow: '#31a8ff' },
+  { name: 'Illustrator', logo: '/logos/illustrator.png', icon: '🖌️', glow: '#ff9a00' },
   { name: '2D Animation', icon: '🎥', glow: '#f43f5e' },
   { name: 'Sarvam AI', icon: '🌐', glow: '#10b981' },
   { name: 'AI Dubbing', icon: '🤖', glow: '#ff1e38' },
@@ -83,7 +83,11 @@ export default function Skills() {
                   role="img"
                   aria-label={item.name}
                 >
-                  {item.icon}
+                  {item.logo ? (
+                    <img src={item.logo} alt="" width="36" height="36" className="w-8 h-8 sm:w-9 sm:h-9 object-contain" loading="lazy" />
+                  ) : (
+                    item.icon
+                  )}
                 </motion.span>
                 <span className="text-[11px] font-medium text-zinc-300 text-center leading-tight">
                   {item.name}

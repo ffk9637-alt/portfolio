@@ -7,8 +7,8 @@ export const skillsData = [
     category: 'Video Editing',
     color: '#3b82f6',
     skills: [
-      { name: 'Adobe Premiere Pro', icon: '🎬' },
-      { name: 'DaVinci Resolve', icon: '🎞️' },
+      { name: 'Adobe Premiere Pro', logo: '/logos/premiere-pro.png', icon: '🎬' },
+      { name: 'DaVinci Resolve', logo: '/logos/davinci-resolve.png', icon: '🎞️' },
       { name: 'Video Cutting', icon: '✂️' },
       { name: 'Audio Editing', icon: '🎧' },
     ],
@@ -17,7 +17,7 @@ export const skillsData = [
     category: 'Motion Graphics',
     color: '#8b5cf6',
     skills: [
-      { name: 'After Effects', icon: '✨' },
+      { name: 'After Effects', logo: '/logos/after-effects.png', icon: '✨' },
       { name: '2D Animation', icon: '🎥' },
       { name: 'Motion Design', icon: '🔄' },
       { name: 'Visual Effects', icon: '💫' },
@@ -27,8 +27,8 @@ export const skillsData = [
     category: 'Graphic Design',
     color: '#06b6d4',
     skills: [
-      { name: 'Photoshop', icon: '🎨' },
-      { name: 'Illustrator', icon: '🖌️' },
+      { name: 'Photoshop', logo: '/logos/photoshop.png', icon: '🎨' },
+      { name: 'Illustrator', logo: '/logos/illustrator.png', icon: '🖌️' },
       { name: 'Thumbnail Design', icon: '🖼️' },
       { name: 'Social Media Design', icon: '📐' },
     ],
