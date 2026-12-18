@@ -49,7 +49,11 @@ export default function SkillCard({ category, skills, color, index }) {
               e.currentTarget.style.color = '#cbd5e1'
             }}
           >
-            <span className="text-base" role="img" aria-label={skill.name}>{skill.icon}</span>
+            {skill.logo ? (
+              <img src={skill.logo} alt={skill.name} width="20" height="20" className="w-5 h-5 object-contain" loading="lazy" />
+            ) : (
+              <span className="text-base" role="img" aria-label={skill.name}>{skill.icon}</span>
+            )}
             <span>{skill.name}</span>
           </motion.div>
         ))}
