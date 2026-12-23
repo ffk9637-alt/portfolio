@@ -4,11 +4,11 @@ import SkillCard from '../components/SkillCard'
 import { skillsData } from '../data/skills'
 
 const creativeStack = [
-  { name: 'Premiere Pro', logo: '/logos/premiere-pro.png', icon: '🎬', glow: '#9999ff' },
-  { name: 'After Effects', logo: '/logos/after-effects.png', icon: '✨', glow: '#cf96fd' },
-  { name: 'DaVinci Resolve', logo: '/logos/davinci-resolve.png', icon: '🎞️', glow: '#38bdf8' },
-  { name: 'Photoshop', logo: '/logos/photoshop.png', icon: '🎨', glow: '#31a8ff' },
-  { name: 'Illustrator', logo: '/logos/illustrator.png', icon: '🖌️', glow: '#ff9a00' },
+  { name: 'Premiere Pro', logo: `${import.meta.env.BASE_URL}logos/premiere-pro.png`, icon: '🎬', glow: '#9999ff' },
+  { name: 'After Effects', logo: `${import.meta.env.BASE_URL}logos/after-effects.png`, icon: '✨', glow: '#cf96fd' },
+  { name: 'DaVinci Resolve', logo: `${import.meta.env.BASE_URL}logos/davinci-resolve.png`, icon: '🎞️', glow: '#38bdf8' },
+  { name: 'Photoshop', logo: `${import.meta.env.BASE_URL}logos/photoshop.png`, icon: '🎨', glow: '#31a8ff' },
+  { name: 'Illustrator', logo: `${import.meta.env.BASE_URL}logos/illustrator.png`, icon: '🖌️', glow: '#ff9a00' },
   { name: '2D Animation', icon: '🎥', glow: '#f43f5e' },
   { name: 'Sarvam AI', icon: '🌐', glow: '#10b981' },
   { name: 'AI Dubbing', icon: '🤖', glow: '#ff1e38' },

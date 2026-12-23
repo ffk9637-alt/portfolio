@@ -18,10 +18,10 @@ instagram: 'https://www.instagram.com/mr_guru_official_jr/', // TODO: Replace wi
   availabilityStatus: 'available',
 
   shortBio:
-    'Video Editor, Animator & Creative Designer with 1–2 years of experience crafting high-retention YouTube videos, motion graphics, thumbnails, and multilingual AI-dubbed content across Tamil, Hindi, Telugu, Kannada & English.',
+    'Video Editor, Animator & Creative Designer with 1 year of experience crafting high-retention YouTube videos, motion graphics, thumbnails, and multilingual AI-dubbed content across Tamil, Hindi, Telugu, Kannada & English.',
 
   aboutBio: [
-    "Hi! I'm a passionate Video Editor, Animator, and Creative Designer with 1–2 years of experience in creating engaging digital content.",
+    "Hi! I'm a passionate Video Editor, Animator, and Creative Designer with 1 year of experience in creating engaging digital content.",
     'I specialize in video editing, motion graphics, animation, YouTube videos, thumbnails, graphic design, and AI-powered audio dubbing.',
     'I have experience working with multilingual content, including Tamil, Hindi, Telugu, Kannada, and English.',
     "My goal is to deliver high-quality creative work, understand clients' requirements, and help businesses grow through engaging visual content.",
