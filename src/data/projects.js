@@ -4,9 +4,8 @@
 // =============================================
 
 export const kpiMetrics = [
-  { value: 150, suffix: '+', label: 'VIDEOS EDITED & DELIVERED' },
   { value: 5, suffix: '+', label: 'LANGUAGES DUBBED & EDITED' },
-  { value: 2, suffix: ' YRS', label: 'CREATIVE PRODUCTION EXP' },
+  { value: 1, suffix: ' YR', label: 'CREATIVE PRODUCTION EXP' },
 ]
 
 export const projectsData = [

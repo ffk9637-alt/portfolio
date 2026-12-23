@@ -51,8 +51,8 @@ export default function Projects() {
       />
 
       <div className="container mx-auto px-6 max-w-7xl relative z-10">
-        {/* 3-Column KPI Metrics Bar */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-20">
+        {/* KPI Metrics Bar */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-3xl mx-auto mb-20">
           {kpiMetrics.map((item, i) => (
             <motion.div
               key={item.label}
